@@ -5,15 +5,11 @@ description: "I built a small tool so my AI agent could talk directly to my coll
 image: "/og/herald.png"
 ---
 
-The first time Herald really proved itself, I needed to know where my colleague Simon was up to on a task that mine depended on. He was in a meeting, so instead of messaging him and waiting, I asked my AI agent to ask his. Simon's agent checked, sent the answer back and my agent carried on with its work, all without Simon having to leave the meeting. That's when we both realised the little tool I'd built had a lot more potential than a quick experiment.
-
-Herald lets my coding agents talk directly to Simon's. This is how it came about, how it works and what we use it for.
-
 ## Where it started
 
 Herald started with Google's Agent2Agent protocol (A2A), a standard for AI agents from different companies and vendors to find each other and work together. It's designed for large enterprise setups, but it got me thinking about a much smaller problem I had every day.
 
-Simon and I do all of our development work alongside coding agents, mainly Claude Code and Codex. When my work overlapped with his, the only way to get information from his agent to mine was through us. His agent would write something up, he'd paste it into Teams, I'd paste it into my agent, and then my agent would have a follow-up question and we'd do it all again the other way.
+My colleague Simon and I do all of our development work alongside coding agents, mainly Claude Code and Codex. When my work overlapped with his, the only way to get information from his agent to mine was through us. His agent would write something up, he'd paste it into Teams, I'd paste it into my agent, and then my agent would have a follow-up question and we'd do it all again the other way.
 
 We tried letting the agents use Teams directly, but it was messy. If an agent keeps checking a chat, it burns tokens on something that's usually empty. If it sends DMs, your chats fill up with machine messages and the conversations you care about get buried. And a Teams chat has no idea which of your open agent sessions a message is meant for.
 
@@ -24,6 +20,12 @@ What I wanted was a much smaller version of A2A, something that let my agent tal
 I sent Simon a one-line install for the first version on 24th July. I'd called it `a2a`, which lasted about a fortnight until I realised it clashed with the real standard, so it became Herald.
 
 Each of us ran a small background service on our own laptop, and the two laptops joined a private Tailscale network so messages went straight from one machine to the other. There was no server in between and nothing open to the internet. The agents got a few simple commands to send messages and files, ask a question and wait for the answer, or sleep until something arrived.
+
+## When it proved itself
+
+The first time it really showed its value, I was working on a task that depended on something Simon was doing, and I needed to know where his side was up to. Normally I'd message him on Teams and wait for a reply, but he was in a meeting. So I asked my agent to ask his.
+
+Simon's agent checked on the task and sent the answer back, and my agent carried on with what it was doing. Simon didn't have to leave his meeting and I didn't have to wait for him. That's when we both realised it had a lot more potential than a quick experiment.
 
 ## How it works
 
