@@ -61,6 +61,15 @@ body {
   min-height: 100vh;
 }
 
+/* clip, unlike hidden, doesn't turn html and body into scroll containers,
+   so position: sticky still works (the post contents list relies on it). */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 body.no-select {
   -webkit-user-select: none;
   -moz-user-select: none;
