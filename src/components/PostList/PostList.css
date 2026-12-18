@@ -26,10 +26,9 @@
 
 /* .post-list prefix beats the homepage's `.content * { font-family: inherit }`. */
 .post-list .post-list-meta {
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  font-family: 'Geist', sans-serif;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .post-list-title {
@@ -48,8 +47,9 @@
 
 .post-list .post-list-read {
   margin-top: 0.2rem;
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.78rem;
+  font-family: 'Geist', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--accent, #00d4d4);
   transition: transform 0.2s ease;
 }

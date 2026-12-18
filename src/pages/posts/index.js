@@ -32,24 +32,18 @@ export default function PostsPage({ data }) {
             <BackIcon />
             Back to portfolio
           </Link>
-          <span className="post-breadcrumb">
-            <strong>posts</strong>
-          </span>
         </nav>
 
         <header className="post-hero">
           <h1 className="post-title">Posts</h1>
         </header>
 
-        <div className="post-card">
-          <div className="glow-line" />
-          <div className="posts-index">
-            {posts.length > 0 ? (
-              <PostList posts={posts} />
-            ) : (
-              <p className="posts-empty">Nothing here yet.</p>
-            )}
-          </div>
+        <div className="posts-index">
+          {posts.length > 0 ? (
+            <PostList posts={posts} />
+          ) : (
+            <p className="posts-empty">Nothing here yet.</p>
+          )}
         </div>
 
         <footer className="post-footer">

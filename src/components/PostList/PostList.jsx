@@ -11,13 +11,13 @@ export default function PostList({ posts }) {
       {posts.map(post => (
         <li key={post.fields.slug}>
           <Link to={post.fields.slug} className="post-list-item" data-splash="link">
-            <span className="post-list-meta">
-              {formatPostDate(post.frontmatter.date)} · {readingTime(post.timeToRead)}
-            </span>
             <span className="post-list-title">{post.frontmatter.title}</span>
             {post.frontmatter.description && (
               <span className="post-list-description">{post.frontmatter.description}</span>
             )}
+            <span className="post-list-meta">
+              {formatPostDate(post.frontmatter.date)} · {readingTime(post.timeToRead)}
+            </span>
             <span className="post-list-read" aria-hidden="true">
               Read →
             </span>

@@ -72,7 +72,6 @@ function useActiveSection(ids) {
 export default function PostTemplate({ data }) {
   const { post, newer, older } = data
   const { title, date } = post.frontmatter
-  const slugName = post.fields.slug.split("/").filter(Boolean).pop()
   const sections = (post.headings || []).map(h => ({ id: headingId(h.value), title: h.value }))
   const sectionIds = sections.map(s => s.id).join(" ")
 
@@ -100,15 +99,12 @@ export default function PostTemplate({ data }) {
             <BackIcon />
             All posts
           </Link>
-          <span className="post-breadcrumb">
-            posts / <strong>{slugName}</strong>
-          </span>
         </nav>
 
         <header className="post-hero">
           <h1 className="post-title">{title}</h1>
           <div className="post-byline">
-            <img src="/me.jpg" alt="" width="36" height="36" />
+            <img src="/me.jpg" alt="" width="32" height="32" />
             <span className="post-byline-name">Jamie Everett</span>
             <span className="post-byline-meta">
               {formatPostDate(date)} · {readingTime(post.timeToRead)}

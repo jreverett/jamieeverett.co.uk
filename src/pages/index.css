@@ -646,17 +646,16 @@ a.project-card:hover {
 }
 
 .posts-all a {
-  font-family: 'Geist Mono', monospace;
-  font-size: 0.8rem;
+  font-family: 'Geist', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(0, 212, 212, 0.35);
   transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 .posts-all a:hover {
   color: var(--text-primary);
-  border-bottom-color: var(--accent);
 }
 
 .contact-links {

@@ -1,7 +1,7 @@
 ---
 title: "How I got my AI agent talking to my colleague's"
 date: "2026-12-18"
-description: "The small tool I built so my coding agents could talk directly to my colleague Simon's, and the meeting where it proved itself."
+description: "I built a small tool so my AI agent could talk directly to my colleague's, and it proved itself when he was stuck in a meeting."
 image: "/og/herald.png"
 ---
 
@@ -34,9 +34,8 @@ Here's what it looks like on my desktop. This is a mock-up of a typical exchange
 <figcaption>A mock-up of a typical exchange. The tray icon in the bottom right follows each message.</figcaption>
 </figure>
 
-I added the tray icon because everything was happening in the background and I wanted to see what was going on at a glance. The arrows point right when it's sending and left when it's receiving. They pulse amber while an agent is working on something, and turn red when it needs me to make a decision.
+I added the tray icon because everything was happening in the background and I wanted to see what was going on at a glance.
 
-<div class="legend" role="img" aria-label="Herald tray icon states: idle, sending, receiving, working, needs me and offline"><span class="legend-item" style="--legend-colour:#FFFFFF"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="2,20 8,13 14,20"/><polyline points="18,20 24,13 30,20"/></svg>Idle</span><span class="legend-item" style="--legend-colour:#5B96EA"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="4,10 11,16 4,22"/><polyline points="19,10 26,16 19,22"/></svg>Sending</span><span class="legend-item" style="--legend-colour:#5FB383"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="13,10 6,16 13,22"/><polyline points="28,10 21,16 28,22"/></svg>Receiving</span><span class="legend-item legend-pulse" style="--legend-colour:#E8A33D"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="2,20 8,13 14,20"/><polyline points="18,20 24,13 30,20"/></svg>Working</span><span class="legend-item" style="--legend-colour:#E5484D"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="4,10 11,16 4,22"/><polyline points="28,10 21,16 28,22"/></svg>Needs me</span><span class="legend-item" style="--legend-colour:#7D838B"><svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="2,13 8,20 14,13"/><polyline points="18,13 24,20 30,13"/></svg>Offline</span></div>
 
 ![Herald version one: a Herald service on each laptop, connected over a private Tailscale network](/posts/herald/herald-architecture-v1.png "Version one ran a small Herald service on each of our laptops, connected over a private Tailscale network.")
 
