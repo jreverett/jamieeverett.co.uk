@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react"
-import { useStaticQuery, graphql } from "gatsby"
+import { Link, useStaticQuery, graphql } from "gatsby"
 import SEO from "../components/SEO/SEO.jsx"
-import { ProjectCard } from "../components"
+import { PostList, ProjectCard } from "../components"
 import { createFluidEngine } from "../fluid/fluidEngine"
 import "./index.css"
 
@@ -104,12 +104,31 @@ export default function Home() {
             sourceUrl
             liveUrl
             downloadsUrl
+            postUrl
             closedSource
             tags
           }
           tagUrls {
             name
             url
+          }
+        }
+      }
+      allMarkdownRemark(
+        filter: { fields: { published: { eq: true } } }
+        sort: { frontmatter: { date: DESC } }
+        limit: 3
+      ) {
+        totalCount
+        nodes {
+          timeToRead
+          fields {
+            slug
+          }
+          frontmatter {
+            title
+            date
+            description
           }
         }
       }
@@ -132,6 +151,7 @@ export default function Home() {
   `)
 
   const projects = data.site.siteMetadata.projects
+  const posts = data.allMarkdownRemark.nodes
   const tagUrls = data.site.siteMetadata.tagUrls
   const images = data.allFile.edges
 
@@ -698,6 +718,11 @@ export default function Home() {
               <a href="https://github.com/jreverett" target="_blank" rel="noreferrer" data-splash="link">
                 GitHub
               </a>
+              {posts.length > 0 && (
+                <Link to="/posts/" data-splash="link">
+                  Posts
+                </Link>
+              )}
               <a href="/cv.pdf" className="cv-link" target="_blank" rel="noreferrer" data-splash="link">
                 View CV
               </a>
@@ -926,6 +951,21 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {posts.length > 0 && (
+          <section id="posts">
+            <div className="section-card">
+              <div className="glow-line" />
+              <h2 className="section-title">Posts</h2>
+              <PostList posts={posts} />
+              <div className="posts-all">
+                <Link to="/posts/" data-splash="link">
+                  All posts →
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="contact">
           <div className="section-card">

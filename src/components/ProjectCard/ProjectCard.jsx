@@ -13,6 +13,7 @@ export default function ProjectCard({ project, image, tagUrls }) {
     sourceUrl,
     liveUrl,
     downloadsUrl,
+    postUrl,
     closedSource,
     tags,
   } = project
@@ -143,6 +144,15 @@ export default function ProjectCard({ project, image, tagUrls }) {
             >
               Visit
             </a>
+          )}
+          {postUrl && (
+            <Link
+              to={postUrl}
+              onClick={(e) => e.stopPropagation()}
+              className="project-link"
+            >
+              Read the post
+            </Link>
           )}
           {downloadsUrl && (
             <Link

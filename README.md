@@ -20,6 +20,28 @@ npm start
 
 The site will be available at `http://localhost:8000`.
 
+## Posts
+
+Posts live in `content/posts/<slug>/index.md` and are published at `/posts/<slug>/`, newest first
+on `/posts` and the homepage. Each one starts with front matter:
+
+```markdown
+---
+title: "Post title"
+date: "2026-12-18"
+description: "One or two sentences for the posts list and link previews."
+image: "/og/<slug>.png"   # optional 1200x630 share image in static/og
+draft: true               # optional: shown by `npm start`, left out of production builds
+---
+```
+
+Put images and video in `static/posts/<slug>/` and link them with absolute paths. An image with a
+title becomes a captioned figure: `![Alt text](/posts/<slug>/diagram.png "Caption")`. Raw HTML,
+such as a `<figure>` with a `<video>`, passes through as written.
+
+`gray-matter` (used for front matter) needs js-yaml 3, so `overrides` pins it to `^3.15.3` for that
+package only. Everything else keeps the js-yaml 4 override.
+
 ## Sharp security override compatibility
 
 Sharp 0.35.5 is pinned outside Gatsby's declared 0.32.x range. The temporary,

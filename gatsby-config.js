@@ -20,6 +20,13 @@ module.exports = {
         tags: ["React", "Gatsby", "WebGL"],
       },
       {
+        name: "Herald",
+        description: "Lets two people's coding agents message each other directly over a private network, with threaded conversations, task requests and results, and a Windows tray icon that shows what's happening.",
+        sourceUrl: "https://github.com/jreverett/Herald",
+        postUrl: "/posts/herald/",
+        tags: ["Python", "Tailscale", "AI/LLMs"],
+      },
+      {
         name: "everetteats.co.uk",
         description: "Personal recipe website with filterable search and mobile-optimised design.",
         imageName: "everetteats-co-uk",
@@ -66,6 +73,8 @@ module.exports = {
       { name: ".NET 10", url: "https://dotnet.microsoft.com/" },
       { name: "Blazor Server", url: "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor" },
       { name: "C#", url: "https://learn.microsoft.com/en-us/dotnet/csharp/" },
+      { name: "Python", url: "https://www.python.org/" },
+      { name: "Tailscale", url: "https://tailscale.com/" },
       { name: "AI/LLMs", url: "https://en.wikipedia.org/wiki/Large_language_model" },
       { name: "Turso", url: "https://turso.tech/" },
       { name: "AutoHotkey", url: "https://www.autohotkey.com/" },
@@ -84,6 +93,14 @@ module.exports = {
         path: path.join(__dirname, `src`, `assets`, `images`),
       },
     },
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        name: `posts`,
+        path: path.join(__dirname, `content`, `posts`),
+      },
+    },
+    `gatsby-transformer-remark`,
     `gatsby-plugin-image`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,

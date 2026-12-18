@@ -1,0 +1,59 @@
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.post-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 212, 212, 0.1);
+  background: rgba(0, 212, 212, 0.03);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.post-list-item:hover {
+  border-color: rgba(0, 212, 212, 0.35);
+  background: rgba(0, 212, 212, 0.06);
+  box-shadow: 0 0 25px rgba(0, 212, 212, 0.12);
+}
+
+/* .post-list prefix beats the homepage's `.content * { font-family: inherit }`. */
+.post-list .post-list-meta {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+}
+
+.post-list-title {
+  color: var(--text-primary, #ffffff);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.post-list-description {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.75));
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.post-list .post-list-read {
+  margin-top: 0.2rem;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent, #00d4d4);
+  transition: transform 0.2s ease;
+}
+
+.post-list-item:hover .post-list-read {
+  transform: translateX(3px);
+}

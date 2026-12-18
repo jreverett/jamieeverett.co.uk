@@ -349,6 +349,7 @@ section {
 #skills,
 #experience,
 #projects,
+#posts,
 #contact {
   height: auto !important;
 }
@@ -629,6 +630,24 @@ a.project-card:hover {
   padding: 0.25rem 0.6rem;
   border-radius: 4px;
   border: 1px solid rgba(0, 212, 212, 0.15);
+}
+
+.posts-all {
+  margin-top: 1.25rem;
+}
+
+.posts-all a {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 212, 212, 0.35);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.posts-all a:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
 }
 
 .contact-links {

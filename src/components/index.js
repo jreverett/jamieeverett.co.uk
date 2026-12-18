@@ -10,6 +10,7 @@ import ProjectTile from "./ProjectTile/ProjectTile.jsx"
 import ProjectCard from "./ProjectCard/ProjectCard.jsx"
 import ScrollTop from "./ScrollTop/ScrollTop.jsx"
 import FluidBackground from "./FluidBackground/FluidBackground.jsx"
+import PostList from "./PostList/PostList.jsx"
 
 export {
   BackgroundLayout,
@@ -24,4 +25,5 @@ export {
   ProjectCard,
   ScrollTop,
   FluidBackground,
+  PostList,
 }
