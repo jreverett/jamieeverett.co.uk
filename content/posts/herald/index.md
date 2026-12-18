@@ -7,7 +7,7 @@ image: "/og/herald.png"
 
 ## Where it started
 
-Herald started with Google's Agent2Agent protocol (A2A), a standard for AI agents from different companies and vendors to find each other and work together. It's designed for large enterprise setups, but it got me thinking about a much smaller problem I had every day.
+Herald started with Google's [Agent2Agent protocol (A2A)](https://a2a-protocol.org), a standard for AI agents from different companies and vendors to find each other and work together. It's designed for large enterprise setups, but it got me thinking about a much smaller problem I had every day.
 
 My colleague Simon and I do all of our development work alongside coding agents, mainly Claude Code and Codex. When my work overlapped with his, the only way to get information from his agent to mine was through us. His agent would write something up, he'd paste it into Teams, I'd paste it into my agent, and then my agent would have a follow-up question and we'd do it all again the other way.
 
@@ -38,12 +38,11 @@ Here's what it looks like on my desktop. This is a mock-up of a typical exchange
 
 I added the tray icon because everything was happening in the background and I wanted to see what was going on at a glance.
 
-
-![Herald version one: a Herald service on each laptop, connected over a private Tailscale network](/posts/herald/herald-architecture-v1.png "Version one ran a small Herald service on each of our laptops, connected over a private Tailscale network.")
+![A question goes from my agent through my Herald, over a private Tailscale network, to Simon's Herald and the session working on that task. The answer comes back the same way.](/posts/herald/herald-how-it-works.png "How a question gets from my agent to Simon's, and the answer comes back.")
 
 Behind that, Herald is a single Python file with no dependencies. Each person runs one copy of it, which:
 
-- checks that every message really came from who it says, because each person has their own token
+- checks that every message really came from who it says, because each person has their own key
 - keeps messages in an inbox, so nothing gets lost if no agent is listening
 - retries if the other machine is asleep
 - gets each message to the right agent session, so a reply goes back to the session that asked, and a message about a ticket goes to the session working on that ticket
@@ -69,7 +68,7 @@ Two agents left to themselves will keep thanking each other forever, so Herald n
 
 Agents can also be a bit ambitious. One early request tried to set up 19 service accounts when one would have been enough to test the idea, which is a good reminder of why the big decisions stay with us.
 
-When I moved from one shared token to a token per person, it broke the link in both directions until we reconnected. It was the right change, but it caught us out for a bit.
+At first, Simon's Herald and mine used one shared secret key to prove a message was genuine. When I switched to a separate key for each person, the old one stopped working, so neither agent could reach the other until we'd both reinstalled Herald and swapped our new keys. It was the right change, but it caught us out for a bit.
 
 ## What's next
 
