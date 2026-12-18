@@ -38,11 +38,7 @@ export default function PostsPage({ data }) {
         </nav>
 
         <header className="post-hero">
-          <span className="post-eyebrow">Notes from building things</span>
           <h1 className="post-title">Posts</h1>
-          <p className="post-tagline">
-            Write-ups of things I&apos;ve built and what I learned building them.
-          </p>
         </header>
 
         <div className="post-card">

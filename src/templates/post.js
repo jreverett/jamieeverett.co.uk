@@ -1,9 +1,9 @@
-import React, { useEffect } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { Link, graphql } from "gatsby"
 
 import { FluidBackground } from "../components"
 import SEO from "../components/SEO/SEO.jsx"
-import { enhancePostHtml, formatPostDate, readingTime } from "../utils/posts"
+import { enhancePostHtml, formatPostDate, headingId, readingTime } from "../utils/posts"
 import "./post.css"
 
 const BackIcon = () => (
@@ -20,10 +20,65 @@ const BackIcon = () => (
   </svg>
 )
 
+// A thin bar along the top of the window that fills as the article is read.
+function useReadingProgress(articleRef) {
+  const [progress, setProgress] = useState(0)
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const el = articleRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const total = rect.height - window.innerHeight
+      const read = total > 0 ? -rect.top / total : 1
+      setProgress(Math.min(1, Math.max(0, read)))
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [articleRef])
+  return progress
+}
+
+// The id of the section heading the reader has most recently scrolled past.
+function useActiveSection(ids) {
+  const [active, setActive] = useState(ids[0])
+  useEffect(() => {
+    if (!ids.length) return undefined
+    const onScroll = () => {
+      let current = ids[0]
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.3) current = id
+      }
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [ids])
+  return active
+}
+
 export default function PostTemplate({ data }) {
   const { post, newer, older } = data
-  const { title, date, description } = post.frontmatter
+  const { title, date } = post.frontmatter
   const slugName = post.fields.slug.split("/").filter(Boolean).pop()
+  const sections = (post.headings || []).map(h => ({ id: headingId(h.value), title: h.value }))
+  const sectionIds = sections.map(s => s.id).join(" ")
+
+  const articleRef = useRef(null)
+  const progress = useReadingProgress(articleRef)
+  const active = useActiveSection(React.useMemo(() => sectionIds.split(" ").filter(Boolean), [sectionIds]))
 
   // Looping clips in a post play muted; respect a visitor who asked for less motion.
   useEffect(() => {
@@ -37,6 +92,7 @@ export default function PostTemplate({ data }) {
   return (
     <>
       <FluidBackground />
+      <div className="post-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
 
       <div className="post-page">
         <nav className="post-nav">
@@ -50,20 +106,43 @@ export default function PostTemplate({ data }) {
         </nav>
 
         <header className="post-hero">
-          <span className="post-eyebrow">
-            {formatPostDate(date)} · {readingTime(post.timeToRead)}
-          </span>
           <h1 className="post-title">{title}</h1>
-          {description && <p className="post-tagline">{description}</p>}
+          <div className="post-byline">
+            <img src="/me.jpg" alt="" width="36" height="36" />
+            <span className="post-byline-name">Jamie Everett</span>
+            <span className="post-byline-meta">
+              {formatPostDate(date)} · {readingTime(post.timeToRead)}
+            </span>
+          </div>
         </header>
 
-        <article className="post-card">
-          <div className="glow-line" />
-          <div
-            className="post-body"
-            dangerouslySetInnerHTML={{ __html: enhancePostHtml(post.html) }}
-          />
-        </article>
+        <div className="post-layout">
+          {sections.length > 2 && (
+            <aside className="post-toc" aria-label="Contents">
+              <span className="post-toc-label">Contents</span>
+              <ol>
+                {sections.map(section => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className={section.id === active ? "active" : undefined}
+                    >
+                      {section.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          )}
+
+          <article className="post-card" ref={articleRef}>
+            <div className="glow-line" />
+            <div
+              className="post-body"
+              dangerouslySetInnerHTML={{ __html: enhancePostHtml(post.html) }}
+            />
+          </article>
+        </div>
 
         {(newer || older) && (
           <nav className="post-pager" aria-label="More posts">
@@ -102,6 +181,9 @@ export const query = graphql`
     post: markdownRemark(id: { eq: $id }) {
       html
       timeToRead
+      headings(depth: h2) {
+        value
+      }
       fields {
         slug
       }

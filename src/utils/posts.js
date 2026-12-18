@@ -20,6 +20,19 @@ export function formatPostDate(value) {
   return `${ordinal(day)} ${MONTHS[month - 1]} ${year}`
 }
 
+// "What's next" -> "whats-next". Used for heading ids and the contents list,
+// so both sides must go through this one function.
+export function headingId(text) {
+  return String(text || "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#x27;|&#39;|&apos;|['’]/g, "")
+    .replace(/&amp;/g, "and")
+    .replace(/&[a-z0-9#]+;/gi, " ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+}
+
 export function readingTime(minutes) {
   return `${Math.max(1, minutes || 1)} min read`
 }
@@ -29,8 +42,10 @@ export function readingTime(minutes) {
 //   linked to the full-size file so small screens can open it
 // - images load lazily
 // - external links open in a new tab
+// - second-level headings get ids, for the contents list and shareable links
 export function enhancePostHtml(html) {
   return (html || "")
+    .replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, text) => `<h2 id="${headingId(text)}">${text}</h2>`)
     .replace(
       /<p>\s*<img([^>]*?)title="([^"]*)"([^>]*?)>\s*<\/p>/g,
       (_m, before, caption, after) =>
