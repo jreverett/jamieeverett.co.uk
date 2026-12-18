@@ -1,7 +1,7 @@
 ---
 title: "How I got my AI agent talking to my colleague's"
 date: "2026-12-18"
-description: "I built a small tool so my AI agent could talk directly to my colleague's, and it proved itself when he was stuck in a meeting."
+description: "I built a tool so my AI agent could talk directly to my colleague's, and it proved itself when he was stuck in a meeting."
 image: "/og/herald.png"
 ---
 
