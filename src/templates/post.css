@@ -1,6 +1,15 @@
 /* Posts: shared by the post template and the /posts index.
    Follows the releases page: a nav pill, a centred hero and a dark card
-   with the site's glow line. One reading voice (Geist); mono only for code. */
+   with the site's glow line. Body text in Geist, titles and headings in
+   Instrument Sans, mono only for code. */
+
+/* Instrument Sans, SIL Open Font License 1.1: see /fonts/InstrumentSans-OFL.txt */
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/InstrumentSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 
 .post-page {
   position: relative;
@@ -61,13 +70,14 @@
 
 .post-title {
   font-size: clamp(2.1rem, 5.5vw, 3.25rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.05;
   margin: 0 auto 1.4rem;
   max-width: 780px;
   color: #ffffff;
   text-wrap: balance;
+  font-family: 'Instrument Sans', 'Geist', sans-serif;
 }
 
 .post-byline {
@@ -254,22 +264,24 @@
 
 .post-body h2 {
   font-size: clamp(1.5rem, 3vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   color: #ffffff;
   margin-top: 3.5rem;
   margin-bottom: 0.9rem;
   text-wrap: balance;
   scroll-margin-top: 1.5rem;
+  font-family: 'Instrument Sans', 'Geist', sans-serif;
 }
 
 .post-body h3 {
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   margin-top: 2.2rem;
   margin-bottom: 0.6rem;
+  font-family: 'Instrument Sans', 'Geist', sans-serif;
 }
 
 .post-body strong {

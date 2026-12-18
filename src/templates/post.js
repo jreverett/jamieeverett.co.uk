@@ -221,6 +221,7 @@ export const Head = ({ data }) => {
       twitterCard={post.frontmatter.image ? "summary_large_image" : "summary"}
     >
       <meta property="article:published_time" content={post.frontmatter.date} />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/InstrumentSans-Bold.woff2" crossOrigin="anonymous" />
     </SEO>
   )
 }
