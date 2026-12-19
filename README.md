@@ -79,3 +79,4 @@ directory. The proof records platform, Node, Sharp, libvips and librsvg versions
 a cached green deployment without this proof is insufficient for this PR's
 hosting gate. For full-site fresh-image evidence, build with an empty `.cache`
 and `public` directory and check the completed Sharp job count.
+<!-- preview test -->
