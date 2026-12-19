@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import "./void.css"
 
-const ENDPOINT = "/.netlify/functions/hall"
+const ENDPOINT = "https://hall.jamieeverett.co.uk/"
 
 const formatDate = ts => {
   if (!ts) return ""

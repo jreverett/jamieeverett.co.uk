@@ -1,0 +1,17 @@
+# Deploy from this folder: npx wrangler deploy
+# Secrets (set once in the Cloudflare dashboard or with `npx wrangler secret put NAME`):
+#   FLAG_HASH       sha256 hex of THE TRAIL's flag
+#   RESEND_API_KEY  for the solve alert email (optional)
+#   ALERT_TO        where the alert goes (optional)
+#   ALERT_FROM      sender, defaults to THE TRAIL <onboarding@resend.dev> (optional)
+name = "void-hall"
+account_id = "ce205dc58f3f1d5a3d301043630ce29c"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [{ pattern = "hall.jamieeverett.co.uk", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "HALL"
+id = "fe9270ef1157477c97c030d8f9b66e89"

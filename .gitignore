@@ -3,3 +3,7 @@ node_modules/
 public
 static/releases/**/*.zip
 .DS_Store
+
+# Cloudflare Worker local files
+.wrangler/
+.dev.vars
