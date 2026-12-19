@@ -24,6 +24,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Cloudflare Web Analytics token. It's public (it ships in every page's
+          # HTML), so it lives here rather than in a secret.
+          CF_BEACON_TOKEN: 95e27136487646cf98500c8cdcd0a478
 
       - name: Publish to here.now
         run: node scripts/deploy-herenow.mjs

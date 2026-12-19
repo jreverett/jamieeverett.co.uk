@@ -28,8 +28,8 @@ export const onRenderBody = ({ setHtmlAttributes, setHeadComponents, setPostBody
   )
 
   // Cloudflare Web Analytics beacon. The token is public (it ships in the client
-  // HTML) but read from an env var so it's set per-environment (CF_BEACON_TOKEN in
-  // Netlify). When unset (e.g. local dev) the script is skipped.
+  // HTML) but read from an env var so it's set per-environment (CF_BEACON_TOKEN, set
+  // in .github/workflows/deploy.yml). When unset (e.g. local dev) the script is skipped.
   const token = process.env.CF_BEACON_TOKEN
   if (!token) return
 
