@@ -20,6 +20,18 @@ npm start
 
 The site will be available at `http://localhost:8000`.
 
+## Deploys
+
+The site is hosted on [here.now](https://here.now) and deployed by GitHub Actions:
+
+- **Live:** a push to `master` publishes to https://jamieeverett.co.uk (`deploy.yml`, slug in
+  `herenow.json`).
+- **Preview:** a push to any other branch publishes to https://tropic-coral-hh8d.here.now
+  (`preview.yml`, slug in `herenow.preview.json`). The latest push wins. The preview has no
+  analytics and a robots.txt that blocks search engines.
+
+The void Hall of Fame runs separately as a Cloudflare Worker in `workers/hall`.
+
 ## Posts
 
 Posts live in `content/posts/<slug>/index.md` and are published at `/posts/<slug>/`, newest first

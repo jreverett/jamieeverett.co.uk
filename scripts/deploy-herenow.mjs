@@ -5,6 +5,8 @@
 //
 // The site's slug lives in herenow.json so every deploy updates the same site.
 // With no slug there yet, the first run creates the site and writes the slug back.
+// HERENOW_TARGET=preview publishes to the preview site instead, whose slug lives
+// in herenow.preview.json.
 // Unchanged files are skipped by hash, so a deploy only uploads what changed.
 import { createHash } from "node:crypto"
 import { readFile, readdir, stat, writeFile } from "node:fs/promises"
@@ -13,7 +15,8 @@ import path from "node:path"
 const API = process.env.HERENOW_API_URL || "https://here.now"
 const KEY = process.env.HERENOW_API_KEY
 const ROOT = path.resolve("public")
-const CONFIG = path.resolve("herenow.json")
+const PREVIEW = process.env.HERENOW_TARGET === "preview"
+const CONFIG = path.resolve(PREVIEW ? "herenow.preview.json" : "herenow.json")
 const CLIENT = "claude-code/deploy-script"
 
 // Netlify served /cv (any case) as the PDF. here.now has no rewrite rules, so the
@@ -118,8 +121,10 @@ async function main() {
 
   const body = {
     files,
-    displayName: "jamieeverett.co.uk",
-    displayDescription: "Jamie Everett's personal website, built from github.com/jreverett/jamieeverett.co.uk",
+    displayName: PREVIEW ? "jamieeverett.co.uk (preview)" : "jamieeverett.co.uk",
+    displayDescription: PREVIEW
+      ? "Preview of Jamie Everett's personal website, built from the latest push to any branch other than master"
+      : "Jamie Everett's personal website, built from github.com/jreverett/jamieeverett.co.uk",
   }
   const created = config.slug
     ? await api("PUT", `/api/v1/publish/${config.slug}`, body)
@@ -143,7 +148,7 @@ async function main() {
 
   if (!config.slug) {
     await writeFile(CONFIG, JSON.stringify({ slug }, null, 2) + "\n")
-    console.log(`Created site ${slug} and saved its slug to herenow.json. Commit that file.`)
+    console.log(`Created site ${slug} and saved its slug to ${path.basename(CONFIG)}. Commit that file.`)
   }
   console.log(`Live at ${done.primaryUrl || done.siteUrl}`)
 }

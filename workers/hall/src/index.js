@@ -9,6 +9,7 @@ const RL_PER_DAY = 1 // one Hall-of-Fame entry per IP per day
 const ALLOWED_ORIGINS = new Set([
   "https://jamieeverett.co.uk",
   "https://www.jamieeverett.co.uk",
+  "https://tropic-coral-hh8d.here.now", // preview site (herenow.preview.json)
   "http://localhost:8000",
   "http://localhost:9000",
 ])

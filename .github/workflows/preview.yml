@@ -1,0 +1,39 @@
+name: Deploy preview to here.now
+
+# Every push to a branch other than master builds the site and publishes it to
+# the preview site (its slug is in herenow.preview.json). The latest push wins.
+# Master deploys to the live site through deploy.yml.
+on:
+  push:
+    branches-ignore: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # No CF_BEACON_TOKEN here, so preview visits stay out of the analytics.
+      - name: Build
+        run: npm run build
+
+      - name: Keep the preview out of search engines
+        run: printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+
+      - name: Publish to the preview site
+        run: node scripts/deploy-herenow.mjs
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+          HERENOW_TARGET: preview
