@@ -24,7 +24,6 @@
     "test:sharp-compat": "node --test tests/sharp/trim.test.cjs"
   },
   "dependencies": {
-    "@netlify/blobs": "^10.7.9",
     "gatsby": "^5.16.1",
     "gatsby-plugin-image": "^3.16.0",
     "gatsby-plugin-sharp": "^5.16.0",

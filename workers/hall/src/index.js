@@ -1,7 +1,7 @@
 // THE TRAIL's Hall of Fame. Checks a submitted flag against FLAG_HASH (a Worker
 // secret, never in the repo) and, on a correct flag, returns the roll of
 // {name, ts}, adding the visitor's name if they sent one. The roll lives in KV.
-// Ported from the old Netlify function (netlify/functions/hall.js).
+// Replaces the Netlify function the site used before it moved to here.now.
 
 const MAX_NAME = 32
 const MAX_ROLL = 500

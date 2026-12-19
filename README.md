@@ -7,7 +7,7 @@
   <a href="https://jamieeverett.co.uk">jamieeverett.co.uk</a>
 </h1>
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/956fb36f-20ea-4546-a857-1ba9234d0703/deploy-status)](https://app.netlify.com/sites/quirky-chandrasekhar-d7c462/deploys)
+[![Deploy](https://github.com/jreverett/jamieeverett.co.uk/actions/workflows/deploy.yml/badge.svg)](https://github.com/jreverett/jamieeverett.co.uk/actions/workflows/deploy.yml)
 
 ## Local Development
 
