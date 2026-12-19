@@ -458,9 +458,17 @@ export function createFluidEngine(canvas, options = {}) {
     document.body.classList.remove("no-select")
   }
 
+  // On touch-only devices (phones, tablets) a scroll drags ink along under the
+  // finger wherever it lands, so scrolling through the page leaves a trail. On
+  // anything with a mouse or trackpad, touches only count on the bare canvas,
+  // and scrolling stays clean.
+  const touchScrollInk =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(hover: none) and (pointer: coarse)").matches
+
   const handleTouchStart = event => {
-    if (event.target !== canvas) return
-    const touches = event.targetTouches
+    if (!touchScrollInk && event.target !== canvas) return
+    const touches = touchScrollInk ? event.touches : event.targetTouches
     while (pointers.length < touches.length) {
       pointers.push(createPointer())
     }
@@ -471,8 +479,8 @@ export function createFluidEngine(canvas, options = {}) {
   }
 
   const handleTouchMove = event => {
-    if (event.target !== canvas) return
-    const touches = event.targetTouches
+    if (!touchScrollInk && event.target !== canvas) return
+    const touches = touchScrollInk ? event.touches : event.targetTouches
     for (let i = 0; i < touches.length; i += 1) {
       updatePointerPos(pointers[i], touches[i].clientX, touches[i].clientY)
       pointers[i].moved = true
