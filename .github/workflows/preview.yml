@@ -30,7 +30,8 @@ jobs:
         run: npm run build
 
       - name: Keep the preview out of search engines
-        run: printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 
       - name: Publish to the preview site
         run: node scripts/deploy-herenow.mjs
